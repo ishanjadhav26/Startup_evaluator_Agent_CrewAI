@@ -3,55 +3,81 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Startup Evaluator (CrewAI)</title>
-    <!-- Use Inter font -->
+    <title>Startup Evaluator (CrewAI Swarm)</title>
+    <!-- Fonts: Inter for UI, Fira Code for Terminal -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
     <!-- Marked.js for parsing markdown -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-    </div>
+    <div class="grid-background"></div>
 
     <div class="container">
-        <header class="glass-panel">
-            <h1>Startup Evaluator <span>CrewAI</span></h1>
-            <p>A CrewAI agent swarm that researches, analyzes, and evaluates your startup ideas.</p>
+        <header class="command-header">
+            <div class="brand">
+                <div class="logo-orb"></div>
+                <h1>CrewAI <span>Commander</span></h1>
+            </div>
+            <div class="system-status">
+                <span class="status-dot online"></span>
+                <span>Swarm Online & Ready</span>
+            </div>
+            <p class="subtitle">Deploy autonomous agent teams to research, analyze, and evaluate your startup architecture.</p>
         </header>
 
-        <main>
-            <section class="input-section glass-panel">
-                <form id="evaluation-form">
-                    <div class="input-group">
-                        <label for="startup-idea">What is your startup idea?</label>
-                        <textarea id="startup-idea" placeholder="e.g. AI-powered interview preparation platform for college students..." required></textarea>
+        <main class="dashboard-grid">
+            <!-- Left Column / Top Section: Mission Input -->
+            <section class="command-panel input-section">
+                <div class="panel-header">
+                    <h2>// MISSION_BRIEFING</h2>
+                </div>
+                <div class="panel-body">
+                    <form id="evaluation-form">
+                        <div class="input-group">
+                            <label for="startup-idea">DEFINE STARTUP PARAMETERS</label>
+                            <textarea id="startup-idea" placeholder="e.g. AI-powered interview preparation platform for college students..." required></textarea>
+                        </div>
+                        <button type="submit" id="submit-btn" class="deploy-btn">
+                            <span class="btn-text">DEPLOY SWARM</span>
+                            <div class="spinner hidden"></div>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Right Column / Middle Section: Agent Terminal -->
+            <section id="progress-section" class="command-panel hidden">
+                <div class="panel-header">
+                    <h2>// AGENT_EXECUTION_LOG</h2>
+                    <span id="status-badge" class="badge running">EXECUTING...</span>
+                </div>
+                <div class="panel-body">
+                    <div class="terminal-container">
+                        <div class="terminal-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="terminal-title">bash — CrewAI-Swarm-Task</span>
+                        </div>
+                        <div class="terminal" id="terminal-output">
+                            <!-- Logs will be appended here -->
+                        </div>
                     </div>
-                    <button type="submit" id="submit-btn">
-                        <span class="btn-text">Evaluate Idea</span>
-                        <div class="spinner hidden"></div>
-                    </button>
-                </form>
-            </section>
-
-            <section id="progress-section" class="glass-panel hidden">
-                <div class="section-header">
-                    <h2>Live Working Console</h2>
-                    <span id="status-badge" class="badge running">Running...</span>
-                </div>
-                <div class="terminal" id="terminal-output">
-                    <!-- Logs will be appended here -->
                 </div>
             </section>
 
-            <section id="report-section" class="glass-panel hidden">
-                <h2>Evaluation Report</h2>
-                <div id="report-content" class="markdown-body">
-                    <!-- Markdown will be rendered here -->
+            <!-- Bottom Section: Final Output -->
+            <section id="report-section" class="command-panel full-width hidden">
+                <div class="panel-header">
+                    <h2>// INTELLIGENCE_DOSSIER</h2>
+                </div>
+                <div class="panel-body">
+                    <div id="report-content" class="markdown-body">
+                        <!-- Markdown will be rendered here -->
+                    </div>
                 </div>
             </section>
         </main>
